@@ -236,6 +236,10 @@ Add this configuration to your file:
 - `get_namespace` - Get the Object Storage namespace for the tenancy
 - `list_buckets` - List all Object Storage buckets in a compartment
 - `get_bucket` - Get detailed bucket information including public access settings and versioning
+- `list_objects` - List objects in a bucket, one page at a time, optionally under a prefix
+- `get_object` - Read the text content of an object (capped at 256 KiB; non-text objects are refused)
+
+Set `OCI_MCP_OBJECT_BUCKETS` (comma-separated bucket names) to limit `list_objects` and `get_object` to those buckets; unset, they can read any bucket the profile can.
 
 #### Block Storage
 - `list_volumes` - List all Block Storage volumes in a compartment
@@ -437,6 +441,8 @@ Add this configuration to your file:
 "List all buckets in compartment X"
 "Show me details for bucket 'my-data-bucket'"
 "Is bucket 'public-bucket' publicly accessible?"
+"List the objects under 'logs/2026/' in bucket 'my-data-bucket'"
+"Show me the contents of object 'config/settings.json' in bucket 'my-data-bucket'"
 
 # Block Storage operations
 "List all volumes in compartment Y"
@@ -607,7 +613,13 @@ Add this configuration to your file:
 
 ## 🚀 **Recent Improvements**
 
-### v1.16 - Exadata Cloud Service Tools (Latest) 🗄️
+### v1.17 - Object Storage Object Reads (Latest) 📄
+- **2 new tools**: `list_objects` (paged, optional prefix) and `get_object` (text content, capped at 256 KiB, marked truncated when cut)
+- **Bucket allowlist**: set `OCI_MCP_OBJECT_BUCKETS` to limit both tools to named buckets
+- Total MCP tools increased from 95 to 97
+- First unit tests (`tests/`, run with `pytest`)
+
+### v1.16 - Exadata Cloud Service Tools 🗄️
 - **10 new tools**: Cloud Exadata Infrastructure, Cloud VM Clusters, Cloud Autonomous VM Clusters, Data Guard, Backups, and Maintenance Runs
 - **Exadata Cloud Service**: List/get Cloud Exadata Infrastructures and Cloud VM Clusters with RAC, SCAN DNS, and GI/system version details
 - **Data Guard**: List/get Data Guard associations with role, apply lag/rate, and protection mode

@@ -125,3 +125,22 @@ TEMP_RESOURCE_PREFIX = "mcp_temp_"
 # Tag key for resources managed by MCP
 MCP_MANAGED_TAG_KEY = "mcp-managed"
 MCP_MANAGED_TAG_VALUE = "true"
+
+
+# ============================================================================
+# Object Storage object reads
+# ============================================================================
+
+# Environment variable holding a comma-separated allowlist of bucket names the
+# object tools (list_objects, get_object) may read. Unset or empty means every
+# bucket the configured profile can read.
+OBJECT_BUCKETS_ENV = "OCI_MCP_OBJECT_BUCKETS"
+
+# Largest number of bytes get_object returns; anything beyond is cut off and
+# the result is marked truncated.
+MAX_OBJECT_READ_BYTES = 256 * 1024
+
+# list_objects page size: the default, and the most a caller may ask for.
+DEFAULT_LIST_OBJECTS_LIMIT = 100
+MAX_LIST_OBJECTS_LIMIT = 1000
+
